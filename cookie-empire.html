@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Empire</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f6f3;
+      --bg3: #f0efe9;
+      --text: #1a1a1a;
+      --text2: #666;
+      --text3: #999;
+      --border: rgba(0,0,0,0.1);
+      --border2: rgba(0,0,0,0.18);
+      --amber50: #FAEEDA;
+      --amber400: #EF9F27;
+      --amber600: #854F0B;
+      --amber800: #633806;
+      --green50: #EAF3DE;
+      --green600: #3B6D11;
+      --purple50: #EEEDFE;
+      --purple400: #7F77DD;
+      --purple800: #3C3489;
+    }
+
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* NAV */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 0.5px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 100; }
+    .nav-logo { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 14px; color: var(--text2); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { font-size: 13px; font-weight: 600; padding: 9px 20px; border-radius: 8px; background: var(--text); color: #fff; border: none; cursor: pointer; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* SECTIONS */
+    section { padding: 80px 40px; }
+    section + section { border-top: 0.5px solid var(--border); }
+
+    /* HERO */
+    .hero { text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--amber800); background: var(--amber50); border: 0.5px solid var(--amber400); border-radius: 20px; padding: 5px 14px; margin-bottom: 28px; }
+    .hero h1 { font-size: 48px; font-weight: 700; line-height: 1.1; max-width: 560px; margin: 0 auto 18px; letter-spacing: -0.5px; }
+    .hero p { font-size: 17px; color: var(--text2); max-width: 420px; margin: 0 auto 36px; line-height: 1.65; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; margin-bottom: 56px; }
+    .btn-primary { font-size: 15px; font-weight: 600; padding: 13px 28px; border-radius: 10px; background: var(--text); color: #fff; border: none; cursor: pointer; transition: opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { font-size: 15px; color: var(--text2); padding: 13px 28px; border-radius: 10px; border: 0.5px solid var(--border2); background: transparent; cursor: pointer; transition: background 0.15s; }
+    .btn-secondary:hover { background: var(--bg2); }
+    .cookie-hero { width: 130px; height: 130px; border-radius: 50%; background: var(--amber50); border: 2px solid var(--amber400); display: flex; align-items: center; justify-content: center; font-size: 68px; margin: 0 auto; cursor: pointer; transition: transform 0.08s; user-select: none; }
+    .cookie-hero:active { transform: scale(0.9); }
+
+    /* STATS */
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+    .stat-item { padding: 40px; text-align: center; border-right: 0.5px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 36px; font-weight: 700; }
+    .stat-label { font-size: 13px; color: var(--text3); margin-top: 6px; }
+
+    /* FEATURES */
+    .features-header { text-align: center; margin-bottom: 48px; }
+    .features-header h2 { font-size: 30px; font-weight: 700; margin-bottom: 10px; }
+    .features-header p { font-size: 15px; color: var(--text2); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feat-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: 14px; padding: 24px; }
+    .feat-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--bg2); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 20px; color: var(--text2); }
+    .feat-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .feat-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+    /* UPGRADE LIST */
+    .upg-header { margin-bottom: 32px; }
+    .upg-header h2 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+    .upg-header p { font-size: 15px; color: var(--text2); }
+    .upg-list { border: 0.5px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .upg-row { display: flex; align-items: center; gap: 16px; padding: 18px 24px; background: var(--bg); border-bottom: 0.5px solid var(--border); }
+    .upg-row:last-child { border-bottom: none; }
+    .upg-row:hover { background: var(--bg2); }
+    .upg-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--bg2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text2); font-size: 17px; }
+    .upg-name { font-size: 14px; font-weight: 600; flex: 1; }
+    .upg-desc { font-size: 13px; color: var(--text2); flex: 2; }
+    .upg-cps { font-size: 13px; color: var(--green600); font-weight: 600; min-width: 90px; text-align: right; }
+
+    /* GAME SECTION */
+    #game-section { background: var(--bg2); }
+    .game-title { text-align: center; margin-bottom: 40px; }
+    .game-title h2 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+    .game-title p { font-size: 15px; color: var(--text2); }
+    .game-layout { display: grid; grid-template-columns: 1fr 260px; gap: 24px; max-width: 760px; margin: 0 auto; }
+    .game-left { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .score-display { text-align: center; }
+    .score-big { font-size: 42px; font-weight: 700; line-height: 1; }
+    .score-sub { font-size: 13px; color: var(--text3); margin-top: 6px; }
+    .cookie-btn { width: 150px; height: 150px; border-radius: 50%; background: var(--amber50); border: 2px solid var(--amber400); cursor: pointer; font-size: 76px; display: flex; align-items: center; justify-content: center; transition: transform 0.08s; user-select: none; position: relative; }
+    .cookie-btn:active { transform: scale(0.9); }
+    .cps-info { font-size: 13px; color: var(--text2); background: var(--bg); border: 0.5px solid var(--border); border-radius: 20px; padding: 7px 16px; }
+    .total-info { background: var(--bg); border-radius: 10px; padding: 12px 20px; text-align: center; width: 100%; }
+    .total-info .lbl { font-size: 12px; color: var(--text3); }
+    .total-info .val { font-size: 20px; font-weight: 600; }
+    .float-wrap { position: relative; width: 150px; height: 0; }
+    .float { position: absolute; font-size: 15px; font-weight: 700; color: var(--amber600); pointer-events: none; animation: up 0.9s ease-out forwards; }
+    @keyframes up { 0% { opacity:1; transform:translateY(0); } 100% { opacity:0; transform:translateY(-55px); } }
+
+    /* SHOP */
+    .shop { display: flex; flex-direction: column; gap: 8px; }
+    .shop-label { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .shop-btn { width: 100%; padding: 11px 14px; border-radius: 10px; border: 0.5px solid var(--border2); background: var(--bg); cursor: pointer; text-align: left; transition: background 0.1s; }
+    .shop-btn:hover:not(:disabled) { background: var(--bg2); }
+    .shop-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .shop-btn .s-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .shop-btn .s-owned { font-size: 11px; color: var(--text3); float: right; }
+    .shop-btn .s-desc { font-size: 11px; color: var(--text2); margin-top: 2px; }
+    .shop-btn .s-cost { font-size: 12px; color: var(--amber600); font-weight: 600; margin-top: 5px; }
+    .prestige-wrap { border-top: 0.5px solid var(--border); padding-top: 12px; margin-top: 4px; display: none; }
+    .prestige-btn { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid var(--purple400); background: var(--purple50); color: var(--purple800); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .prestige-btn:hover { opacity: 0.85; }
+    .prestige-note { font-size: 11px; color: var(--text3); text-align: center; margin-top: 6px; }
+
+    /* CTA */
+    .cta-section { text-align: center; }
+    .cta-section h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+    .cta-section p { font-size: 16px; color: var(--text2); margin-bottom: 32px; }
+    .cta-cookie { font-size: 56px; display: block; margin-bottom: 24px; }
+
+    /* FOOTER */
+    footer { padding: 28px 40px; border-top: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .foot-left { font-size: 13px; color: var(--text3); }
+    .foot-links { display: flex; gap: 24px; }
+    .foot-links a { font-size: 13px; color: var(--text3); text-decoration: none; }
+    .foot-links a:hover { color: var(--text2); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">🍪 Cookie Empire</div>
+    <div class="nav-links">
+      <a href="#game-section">เล่นเลย</a>
+      <a href="#upgrades">อาคาร</a>
+      <a href="#features">วิธีเล่น</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('game-section').scrollIntoView({behavior:'smooth'})">เริ่มเลย</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="ti ti-star"></i>
+      อัปเดตใหม่ — Prestige system พร้อมแล้ว
+    </div>
+    <h1>กด กด กด<br>สร้างอาณาจักรคุกกี้</h1>
+    <p>เริ่มจากนิ้วเดียว สู่โรงงานคุกกี้ข้ามมิติ — อัปเกรด สะสม และ prestige ไม่มีจบ</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('game-section').scrollIntoView({behavior:'smooth'})">เริ่มเล่นฟรี</button>
+      <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">ดูวิธีเล่น</button>
+    </div>
+    <div class="cookie-hero" onclick="this.style.transform='scale(0.9)'; setTimeout(()=>this.style.transform='',100);">🍪</div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-bar" style="padding:0;">
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">ประเภทอาคาร</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">ระดับอัปเกรดคลิก</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">ความลึกของ Prestige</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="features-header">
+      <h2>ทำไมต้องเล่น</h2>
+      <p>ง่ายพอให้เริ่มได้ใน 5 วินาที ลึกพอให้ติดหลายชั่วโมง</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-cursor-text"></i></div>
+        <h3>กดได้เลย</h3>
+        <p>ไม่ต้องสมัคร ไม่ต้องโหลด เปิดมากดได้ทันที</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-building-factory-2"></i></div>
+        <h3>สร้างระบบ auto</h3>
+        <p>ซื้อคุณยาย ไร่แป้ง โรงงาน — ผลิตคุกกี้แม้ตอนไม่ได้เล่น</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-refresh"></i></div>
+        <h3>Prestige system</h3>
+        <p>รีเซ็ตแลก multiplier ถาวร — เริ่มใหม่แต่แข็งแกร่งขึ้นเรื่อยๆ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPGRADES INFO -->
+  <section id="upgrades">
+    <div class="upg-header">
+      <h2>อาคารทั้งหมด</h2>
+      <p>ยิ่งซื้อมาก ยิ่งได้คุกกี้ต่อวินาทีสูง</p>
+    </div>
+    <div class="upg-list">
+      <div class="upg-row"><div class="upg-icon"><i class="ti ti-user"></i></div><span class="upg-name">คุณยาย</span><span class="upg-desc">อบคุกกี้แบบโฮมเมด</span><span class="upg-cps">+0.5/วินาที</span></div>
+      <div class="upg-row"><div class="upg-icon"><i class="ti ti-plant-2"></i></div><span class="upg-name">ไร่แป้ง</span><span class="upg-desc">ปลูกข้าวสาลีป้อนโรงงาน</span><span class="upg-cps">+3/วินาที</span></div>
+      <div class="upg-row"><div class="upg-icon"><i class="ti ti-building-factory-2"></i></div><span class="upg-name">โรงงาน</span><span class="upg-desc">ผลิตแบบ mass production</span><span class="upg-cps">+15/วินาที</span></div>
+      <div class="upg-row"><div class="upg-icon"><i class="ti ti-pickaxe"></i></div><span class="upg-name">เหมืองน้ำตาล</span><span class="upg-desc">ขุดน้ำตาลดิบจากใต้ดิน</span><span class="upg-cps">+60/วินาที</span></div>
+      <div class="upg-row"><div class="upg-icon"><i class="ti ti-flask"></i></div><span class="upg-name">ห้องแล็บ</span><span class="upg-desc">วิจัยสูตรคุกกี้ขั้นสูง</span><span class="upg-cps">+200/วินาที</span></div>
+      <div class="upg-row"><div class="upg-icon"><i class="ti ti-circle-dotted"></i></div><span class="upg-name">พอร์ทัล</span><span class="upg-desc">ดึงคุกกี้จากมิติขนาน</span><span class="upg-cps">+700/วินาที</span></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game-section">
+    <div class="game-title">
+      <h2>เล่นได้เลย</h2>
+      <p>กดคุกกี้ สะสมเงิน ซื้ออาคาร — ไม่มีจบ</p>
+    </div>
+    <div class="game-layout">
+      <div class="game-left">
+        <div class="score-display">
+          <div class="score-big" id="score">0</div>
+          <div class="score-sub">คุกกี้</div>
+        </div>
+        <div style="position:relative;">
+          <div class="cookie-btn" id="cookie-btn" onclick="clickCookie(event)">🍪</div>
+          <div class="float-wrap" id="floats"></div>
+        </div>
+        <div class="cps-info" id="cps-info">+1 ต่อคลิก &nbsp;|&nbsp; 0/วินาที</div>
+        <div class="total-info">
+          <div class="lbl">สะสมไปแล้วทั้งหมด</div>
+          <div class="val" id="total-ever">0</div>
+        </div>
+      </div>
+
+      <div class="shop">
+        <div class="shop-label">ร้านค้า</div>
+        <div id="shop-items"></div>
+        <div class="prestige-wrap" id="prestige-wrap">
+          <button class="prestige-btn" onclick="prestige()">✦ Prestige — เริ่มใหม่ x<span id="prestige-next">2</span></button>
+          <div class="prestige-note">multiplier ถาวร ปัจจุบัน x<span id="prestige-cur">1</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="cta-cookie">🍪</span>
+    <h2>พร้อมสร้างอาณาจักรแล้วหรือยัง?</h2>
+    <p>ฟรี ไม่มีโฆษณา ไม่มี pay-to-win</p>
+    <button class="btn-primary" style="font-size:16px;padding:15px 36px;" onclick="document.getElementById('game-section').scrollIntoView({behavior:'smooth'})">เล่นเลย — ฟรี</button>
+  </section>
+
+  <footer>
+    <div class="foot-left">© 2026 Cookie Empire — made with 🍪</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    let cookies = 0, totalEver = 0, clickPower = 1, prestigeMult = 1, prestigeCount = 0;
+
+    const buildings = [
+      { id:'grandma',  name:'คุณยาย',        icon:'ti-user',                 desc:'อบคุกกี้แบบโฮมเมด',       baseCost:15,    cps:0.5,  owned:0 },
+      { id:'farm',     name:'ไร่แป้ง',       icon:'ti-plant-2',              desc:'ปลูกข้าวสาลีป้อนโรงงาน',  baseCost:100,   cps:3,    owned:0 },
+      { id:'factory',  name:'โรงงาน',        icon:'ti-building-factory-2',   desc:'ผลิตแบบ mass production', baseCost:500,   cps:15,   owned:0 },
+      { id:'mine',     name:'เหมืองน้ำตาล',  icon:'ti-pickaxe',              desc:'ขุดน้ำตาลดิบจากใต้ดิน',   baseCost:2000,  cps:60,   owned:0 },
+      { id:'lab',      name:'ห้องแล็บ',      icon:'ti-flask',                desc:'วิจัยสูตรคุกกี้ขั้นสูง',   baseCost:8000,  cps:200,  owned:0 },
+      { id:'portal',   name:'พอร์ทัล',       icon:'ti-circle-dotted',        desc:'ดึงคุกกี้จากมิติขนาน',    baseCost:30000, cps:700,  owned:0 },
+    ];
+
+    const clickUps = [
+      { id:'faster', name:'นิ้วเร็วขึ้น', cost:50,   mult:2, bought:false },
+      { id:'golden', name:'นิ้วทอง',     cost:500,  mult:3, bought:false },
+      { id:'turbo',  name:'Turbo click', cost:5000, mult:5, bought:false },
+    ];
+
+    function cost(b) { return Math.floor(b.baseCost * Math.pow(1.15, b.owned)); }
+    function totalCps() { return buildings.reduce((s,b) => s + b.cps * b.owned, 0) * prestigeMult; }
+
+    function fmt(n) {
+      n = Math.floor(n);
+      if (n >= 1e9) return (n/1e9).toFixed(1) + 'B';
+      if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
+      if (n >= 1e3) return (n/1e3).toFixed(1) + 'K';
+      return n.toString();
+    }
+
+    function clickCookie(e) {
+      const earned = clickPower * prestigeMult;
+      cookies += earned;
+      totalEver += earned;
+      updateDisplay();
+      const el = document.createElement('div');
+      el.className = 'float';
+      el.textContent = '+' + fmt(earned);
+      el.style.left = (30 + Math.random() * 80) + 'px';
+      el.style.top = '-10px';
+      document.getElementById('floats').appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function buyBuilding(id) {
+      const b = buildings.find(x => x.id === id);
+      const c = cost(b);
+      if (cookies < c) return;
+      cookies -= c;
+      b.owned++;
+      renderShop();
+      updateDisplay();
+    }
+
+    function buyClickUp(id) {
+      const u = clickUps.find(x => x.id === id);
+      if (!u || u.bought || cookies < u.cost) return;
+      cookies -= u.cost;
+      u.bought = true;
+      clickPower *= u.mult;
+      renderShop();
+      updateDisplay();
+    }
+
+    function prestige() {
+      if (totalEver < 100000) return;
+      prestigeCount++;
+      prestigeMult *= 2;
+      cookies = 0; totalEver = 0; clickPower = 1;
+      buildings.forEach(b => b.owned = 0);
+      clickUps.forEach(u => { u.bought = false; });
+      renderShop();
+      updateDisplay();
+    }
+
+    function renderShop() {
+      let html = '';
+      clickUps.filter(u => !u.bought).forEach(u => {
+        const can = cookies >= u.cost;
+        html += `<button class="shop-btn" ${can?'':'disabled'} onclick="buyClickUp('${u.id}')">
+          <span class="s-name"><i class="ti ti-cursor-text" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>${u.name}</span>
+          <div class="s-desc">คลิกเพิ่ม ×${u.mult}</div>
+          <div class="s-cost">🍪 ${fmt(u.cost)}</div>
+        </button>`;
+      });
+      buildings.forEach(b => {
+        const c = cost(b);
+        const can = cookies >= c;
+        html += `<button class="shop-btn" ${can?'':'disabled'} onclick="buyBuilding('${b.id}')">
+          <span class="s-name"><i class="ti ${b.icon}" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>${b.name}</span>
+          ${b.owned > 0 ? `<span class="s-owned">×${b.owned}</span>` : ''}
+          <div class="s-desc">${b.desc}</div>
+          <div class="s-cost">🍪 ${fmt(c)}</div>
+        </button>`;
+      });
+      document.getElementById('shop-items').innerHTML = html;
+      const pw = document.getElementById('prestige-wrap');
+      pw.style.display = totalEver >= 100000 ? 'block' : 'none';
+      document.getElementById('prestige-next').textContent = prestigeMult * 2;
+      document.getElementById('prestige-cur').textContent = prestigeMult;
+    }
+
+    function updateDisplay() {
+      document.getElementById('score').textContent = fmt(cookies);
+      document.getElementById('total-ever').textContent = fmt(totalEver);
+      const cps = totalCps();
+      document.getElementById('cps-info').textContent =
+        '+' + fmt(clickPower * prestigeMult) + ' ต่อคลิก  |  ' + cps.toFixed(1) + '/วินาที';
+    }
+
+    setInterval(() => {
+      const earned = totalCps() / 20;
+      if (earned > 0) { cookies += earned; totalEver += earned; updateDisplay(); }
+    }, 50);
+
+    setInterval(renderShop, 400);
+
+    renderShop();
+    updateDisplay();
+  </script>
+</body>
+</html>
